@@ -1,70 +1,40 @@
-# Getting Started with Create React App
+# MedBand X1 Pro Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A client-side dashboard prototype for the MedBand X1 Pro concept. It currently uses simulated sensor readings and local sample data; it does not connect to a medical device or provide clinical measurements.
 
-## Available Scripts
+## Run locally
 
-In the project directory, you can run:
+Requires Node.js and npm.
 
-### `npm start`
+```sh
+npm ci
+npm run dev
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Open `http://localhost:3000`.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Production deployment
 
-### `npm test`
+This is a static React application with no server-side runtime or environment variables. From the `medband-dashboard` directory:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```sh
+npm ci
+npm run build
+```
 
-### `npm run build`
+For Vercel Git deployments, use the repository containing this folder and set **Root Directory** to `medband-dashboard`. The project configuration in `vercel.json` sets the install command (`npm ci`), build command (`npm run build`), and output directory (`build`). Redeploy after changing these settings; they do not change an existing deployment.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The generated `build/` directory is already the static site root: it contains `index.html` and the matching `static/` assets. If using a manual file upload, upload the *contents* of `build/` together so `index.html` and `static/` are at the deployed root. Do not select the HTML file from a parent folder while leaving its referenced assets under a nested directory. If the hosting provider requires a runtime command, serve the contents of `build/` with a static file server. Configure the provider to serve `index.html` for unknown paths if client-side routes are added later.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The app is configured for hosting at the domain root (`/`). If it will be hosted under a subpath, configure the CRA `homepage` setting before building.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Project structure
 
-### `npm run eject`
+- `src/App.jsx` — dashboard composition and UI state
+- `src/components/` — dashboard, charts, device, and scan UI
+- `src/data/mockData.js` — simulated vitals, cartridge details, and scan history
+- `public/` — HTML entry point, install metadata, and static assets
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Important data note
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The values and scan outcomes shown in this prototype are simulated. Replace the sample content and add appropriate backend, privacy, security, and clinical validation work before using this interface with real people or health data.

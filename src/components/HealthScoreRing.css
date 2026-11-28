@@ -1,0 +1,199 @@
+.hs-lux-card {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+}
+
+.hs-lux-card:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.hs-lux-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.hs-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hs-sparkle-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--blue-light);
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hs-lux-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.hs-lux-subtitle {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.hs-explore-btn {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hs-explore-btn:hover {
+  background: var(--blue-light);
+  border-color: var(--blue);
+}
+
+/* ── Body ─────────────────────────────────────────────── */
+.hs-lux-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hs-ring-container {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hs-center-telemetry {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hs-big-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.hs-unit {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.hs-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--green);
+  background: var(--green-bg);
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  margin-top: 3px;
+}
+
+/* ── Breakdown List ───────────────────────────────────── */
+.hs-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.hs-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+  cursor: pointer;
+}
+
+.hs-item-row:hover,
+.hs-item-row.hovered {
+  background: var(--bg-input);
+}
+
+.hs-item-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hs-color-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.hs-item-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.hs-item-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hs-mini-bar-track {
+  width: 44px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.hs-mini-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.hs-item-score {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+  min-width: 28px;
+  text-align: right;
+}
