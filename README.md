@@ -24,7 +24,7 @@ npm run build
 
 For Vercel Git deployments, use the repository containing this folder and set **Root Directory** to `medband-dashboard`. The project configuration in `vercel.json` sets the install command (`npm ci`), build command (`npm run build`), and output directory (`build`). Redeploy after changing these settings; they do not change an existing deployment.
 
-The generated `build/` directory is already the static site root: it contains `index.html` and the matching `static/` assets. If using a manual file upload, upload the *contents* of `build/` together so `index.html` and `static/` are at the deployed root. Do not select the HTML file from a parent folder while leaving its referenced assets under a nested directory. If the hosting provider requires a runtime command, serve the contents of `build/` with a static file server. Configure the provider to serve `index.html` for unknown paths if client-side routes are added later.
+The generated `build/` directory is already the static site root: it contains `index.html` and the matching `static/` assets. If using a manual file upload, upload the _contents_ of `build/` together so `index.html` and `static/` are at the deployed root. Do not select the HTML file from a parent folder while leaving its referenced assets under a nested directory. If the hosting provider requires a runtime command, serve the contents of `build/` with a static file server. Configure the provider to serve `index.html` for unknown paths if client-side routes are added later.
 
 The app is configured for hosting at the domain root (`/`). If it will be hosted under a subpath, configure the CRA `homepage` setting before building.
 

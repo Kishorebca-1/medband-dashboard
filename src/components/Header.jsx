@@ -1,5 +1,5 @@
-import React from 'react';
-import './Header.css';
+import React from "react";
+import "./Header.css";
 import {
   Play,
   Moon,
@@ -7,8 +7,8 @@ import {
   Bluetooth,
   BatteryCharging,
   Sparkles,
-  UserCheck
-} from 'lucide-react';
+  UserCheck,
+} from "lucide-react";
 
 export default function Header({
   patient,
@@ -18,9 +18,9 @@ export default function Header({
   onToggleTheme,
   onOpenFastScan,
   onTriggerFastScan,
-  isScanning
+  isScanning,
 }) {
-  const currentTheme = theme || (isDarkMode ? 'dark' : 'light');
+  const currentTheme = theme || (isDarkMode ? "dark" : "light");
   const handleToggle = toggleTheme || onToggleTheme || (() => {});
   const handleScan = onOpenFastScan || onTriggerFastScan || (() => {});
   return (
@@ -35,7 +35,9 @@ export default function Header({
             MEDBAND <span className="brand-x1">X1</span>
             <span className="brand-pro-badge">PRO</span>
           </div>
-          <div className="brand-inst">INSPIRIA KNOWLEDGE CAMPUS · BIOMEDICAL</div>
+          <div className="brand-inst">
+            INSPIRIA KNOWLEDGE CAMPUS · BIOMEDICAL
+          </div>
         </div>
       </div>
 
@@ -49,7 +51,9 @@ export default function Header({
             <span className="patient-name">{patient.name}</span>
             <span className="patient-blood-badge">{patient.bloodGroup}</span>
           </div>
-          <div className="patient-id">ID: {patient.id} · Age {patient.age}</div>
+          <div className="patient-id">
+            ID: {patient.id} · Age {patient.age}
+          </div>
         </div>
         <div className="ble-status-pill">
           <Bluetooth size={12} className="ble-icon" />
@@ -70,14 +74,14 @@ export default function Header({
         <button
           className="theme-toggle-btn"
           onClick={handleToggle}
-          title={`Switch to ${currentTheme === 'dark' ? 'Light' : 'Dark'} Mode`}
+          title={`Switch to ${currentTheme === "dark" ? "Light" : "Dark"} Mode`}
         >
-          {currentTheme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+          {currentTheme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
         </button>
 
         {/* 30-Second Fast Scan Button */}
         <button
-          className={`fast-scan-hero-btn ${isScanning ? 'scanning' : ''}`}
+          className={`fast-scan-hero-btn ${isScanning ? "scanning" : ""}`}
           onClick={handleScan}
         >
           <div className="btn-glow-aura"></div>

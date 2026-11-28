@@ -16,13 +16,14 @@
   position: relative;
   width: 100%;
   max-width: 560px;
-  background: #0B1120;
+  background: #0b1120;
   border: 1px solid rgba(14, 165, 233, 0.3);
   border-radius: 28px;
-  box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.8),
-              0 0 50px rgba(14, 165, 233, 0.2);
+  box-shadow:
+    0 25px 60px -12px rgba(0, 0, 0, 0.8),
+    0 0 50px rgba(14, 165, 233, 0.2);
   padding: 32px;
-  color: #F8FAFC;
+  color: #f8fafc;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -38,7 +39,7 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #94A3B8;
+  color: #94a3b8;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -48,7 +49,7 @@
 
 .scan-modal-close-btn:hover {
   background: rgba(239, 68, 68, 0.2);
-  color: #F87171;
+  color: #f87171;
   border-color: rgba(239, 68, 68, 0.4);
 }
 
@@ -67,7 +68,7 @@
   gap: 6px;
   background: rgba(14, 165, 233, 0.15);
   border: 1px solid rgba(14, 165, 233, 0.3);
-  color: #38BDF8;
+  color: #38bdf8;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -76,21 +77,21 @@
 }
 
 .zap-icon {
-  color: #F59E0B;
+  color: #f59e0b;
   animation: pulseGlow 1.5s infinite;
 }
 
 .scan-modal-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .scan-modal-desc {
   font-size: 12px;
-  color: #94A3B8;
+  color: #94a3b8;
   max-width: 440px;
   line-height: 1.5;
 }
@@ -140,10 +141,10 @@
   left: 50%;
   width: 100px;
   height: 2px;
-  background: linear-gradient(90deg, rgba(14, 165, 233, 0) 0%, #38BDF8 100%);
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0) 0%, #38bdf8 100%);
   transform-origin: 0% 0%;
   animation: radarSpin 2.5s linear infinite;
-  box-shadow: 0 0 10px #38BDF8;
+  box-shadow: 0 0 10px #38bdf8;
 }
 
 .hud-center-core {
@@ -170,11 +171,11 @@
 }
 
 .hud-countdown-num {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 46px;
   font-weight: 800;
   line-height: 1;
-  color: #FFFFFF;
+  color: #ffffff;
   text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
 }
 
@@ -182,15 +183,15 @@
   font-size: 8.5px;
   font-weight: 800;
   letter-spacing: 0.1em;
-  color: #64748B;
+  color: #64748b;
   margin-top: 2px;
 }
 
 .hud-pct-text {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: "JetBrains Mono", monospace;
   font-size: 11px;
   font-weight: 600;
-  color: #38BDF8;
+  color: #38bdf8;
   margin-top: 4px;
 }
 
@@ -202,16 +203,16 @@
 }
 
 .hud-success-ico {
-  color: #10B981;
+  color: #10b981;
   filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.6));
 }
 
 .hud-done-text {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #10B981;
+  color: #10b981;
 }
 
 /* ── Stage Indicator ─────────────────────────────────── */
@@ -250,13 +251,13 @@
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #64748B;
+  color: #64748b;
 }
 
 .stage-name-text {
   font-size: 12px;
   font-weight: 700;
-  color: #E2E8F0;
+  color: #e2e8f0;
 }
 
 /* ── Real-time Telemetry Grid ────────────────────────── */
@@ -289,19 +290,19 @@
   font-size: 8.5px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #64748B;
+  color: #64748b;
 }
 
 .hud-v-val {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 14px;
   font-weight: 700;
-  color: #F8FAFC;
+  color: #f8fafc;
 }
 
 .hud-v-val small {
   font-size: 10px;
-  color: #64748B;
+  color: #64748b;
   font-weight: 500;
 }
 
@@ -318,12 +319,12 @@
   justify-content: center;
   gap: 8px;
   width: 100%;
-  background: linear-gradient(135deg, #10B981, #059669);
+  background: linear-gradient(135deg, #10b981, #059669);
   color: white;
   border: none;
   border-radius: 14px;
   padding: 14px 24px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -343,14 +344,14 @@
   gap: 8px;
   font-size: 11px;
   font-weight: 600;
-  color: #38BDF8;
+  color: #38bdf8;
 }
 
 .pulse-scanning-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #38BDF8;
-  box-shadow: 0 0 10px #38BDF8;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
   animation: pulseGlow 1.2s infinite;
 }

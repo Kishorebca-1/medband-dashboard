@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import './HealthScoreRing.css';
-import { ShieldCheck, Sparkles, ChevronRight } from 'lucide-react';
+import React, { useState } from "react";
+import "./HealthScoreRing.css";
+import { ShieldCheck, Sparkles, ChevronRight } from "lucide-react";
 
 export default function HealthScoreRing({ scores, onOpenAiTab }) {
   const [hoveredIndex, setHoveredIndex] = useState(null);
@@ -12,7 +12,7 @@ export default function HealthScoreRing({ scores, onOpenAiTab }) {
 
   // Composite AI Health score
   const avgScore = Math.round(
-    scores.reduce((sum, item) => sum + item.score, 0) / scores.length
+    scores.reduce((sum, item) => sum + item.score, 0) / scores.length,
   );
 
   return (
@@ -27,7 +27,11 @@ export default function HealthScoreRing({ scores, onOpenAiTab }) {
             <p className="hs-lux-subtitle">Multi-sensor bio-synthesis</p>
           </div>
         </div>
-        <button className="hs-explore-btn" onClick={onOpenAiTab} title="View AI Insights">
+        <button
+          className="hs-explore-btn"
+          onClick={onOpenAiTab}
+          title="View AI Insights"
+        >
           <span>Analysis</span>
           <ChevronRight size={13} />
         </button>
@@ -44,7 +48,11 @@ export default function HealthScoreRing({ scores, onOpenAiTab }) {
               const isHovered = hoveredIndex === idx;
 
               return (
-                <g key={s.name} onMouseEnter={() => setHoveredIndex(idx)} onMouseLeave={() => setHoveredIndex(null)}>
+                <g
+                  key={s.name}
+                  onMouseEnter={() => setHoveredIndex(idx)}
+                  onMouseLeave={() => setHoveredIndex(null)}
+                >
                   {/* Track */}
                   <circle
                     cx={center}
@@ -68,8 +76,10 @@ export default function HealthScoreRing({ scores, onOpenAiTab }) {
                     strokeLinecap="round"
                     transform={`rotate(-90 ${center} ${center})`}
                     style={{
-                      transition: 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
-                      filter: isHovered ? `drop-shadow(0 0 6px ${s.color})` : 'none'
+                      transition: "all 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+                      filter: isHovered
+                        ? `drop-shadow(0 0 6px ${s.color})`
+                        : "none",
                     }}
                   />
                 </g>
@@ -95,12 +105,15 @@ export default function HealthScoreRing({ scores, onOpenAiTab }) {
             return (
               <div
                 key={s.name}
-                className={`hs-item-row ${isHovered ? 'hovered' : ''}`}
+                className={`hs-item-row ${isHovered ? "hovered" : ""}`}
                 onMouseEnter={() => setHoveredIndex(idx)}
                 onMouseLeave={() => setHoveredIndex(null)}
               >
                 <div className="hs-item-left">
-                  <span className="hs-color-dot" style={{ background: s.color }}></span>
+                  <span
+                    className="hs-color-dot"
+                    style={{ background: s.color }}
+                  ></span>
                   <span className="hs-item-name">{s.name}</span>
                 </div>
                 <div className="hs-item-right">

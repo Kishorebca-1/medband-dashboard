@@ -57,7 +57,7 @@
 }
 
 .section-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 14px;
   font-weight: 700;
   color: var(--text-primary);
@@ -135,9 +135,15 @@
   margin-top: 2px;
   flex-shrink: 0;
 }
-.alert-ico.opt { color: var(--green); }
-.alert-ico.inf { color: var(--blue); }
-.alert-ico.not { color: var(--gold); }
+.alert-ico.opt {
+  color: var(--green);
+}
+.alert-ico.inf {
+  color: var(--blue);
+}
+.alert-ico.not {
+  color: var(--gold);
+}
 
 .alert-title {
   font-size: 12px;
@@ -153,7 +159,7 @@
 }
 
 .alert-time {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: "JetBrains Mono", monospace;
   font-size: 9.5px;
   color: var(--text-muted);
   flex-shrink: 0;
@@ -211,7 +217,7 @@
 .time-val {
   font-weight: 600;
   color: var(--text-primary);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: "JetBrains Mono", monospace;
 }
 
 .scan-type-pill {
@@ -224,13 +230,13 @@
 }
 
 .metric-td {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .duration-td {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: "JetBrains Mono", monospace;
   font-size: 11px;
   color: var(--text-muted);
 }

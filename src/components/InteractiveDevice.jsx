@@ -1,29 +1,23 @@
-import React, { useState, useEffect, useRef } from 'react';
-import './InteractiveDevice.css';
-import {
-  Heart,
-  Droplet,
-  Zap,
-  CheckCircle2,
-  Maximize2
-} from 'lucide-react';
+import React, { useState, useEffect, useRef } from "react";
+import "./InteractiveDevice.css";
+import { Heart, Droplet, Zap, CheckCircle2, Maximize2 } from "lucide-react";
 
 export default function InteractiveDevice({
   vitals,
   activeCartridge,
   onCycleCartridge,
   onTriggerScan,
-  isScanning
+  isScanning,
 }) {
-  const [screenMode, setScreenMode] = useState('ecg'); // 'ecg' | 'vitals' | 'cartridge'
+  const [screenMode, setScreenMode] = useState("ecg"); // 'ecg' | 'vitals' | 'cartridge'
   const canvasRef = useRef(null);
 
   // Cycle OLED display screen on user click
   const cycleScreenMode = () => {
-    setScreenMode(prev => {
-      if (prev === 'ecg') return 'vitals';
-      if (prev === 'vitals') return 'cartridge';
-      return 'ecg';
+    setScreenMode((prev) => {
+      if (prev === "ecg") return "vitals";
+      if (prev === "vitals") return "cartridge";
+      return "ecg";
     });
   };
 
@@ -31,7 +25,7 @@ export default function InteractiveDevice({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
     let animationFrameId;
     let offset = 0;
 
@@ -40,17 +34,42 @@ export default function InteractiveDevice({
 
     // ECG P-Q-R-S-T curve pattern
     const ecgPattern = [
-      0, 0, 1, 2, 0, -2, 0, 0, // P wave
-      0, -3, 24, -8, 0, // QRS complex
-      0, 2, 4, 3, 1, 0, // T wave
-      0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      0,
+      0,
+      1,
+      2,
+      0,
+      -2,
+      0,
+      0, // P wave
+      0,
+      -3,
+      24,
+      -8,
+      0, // QRS complex
+      0,
+      2,
+      4,
+      3,
+      1,
+      0, // T wave
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
     ];
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
       // Draw faint oscilloscope grid
-      ctx.strokeStyle = 'rgba(14, 165, 233, 0.12)';
+      ctx.strokeStyle = "rgba(14, 165, 233, 0.12)";
       ctx.lineWidth = 1;
       for (let x = 0; x < width; x += 12) {
         ctx.beginPath();
@@ -67,8 +86,8 @@ export default function InteractiveDevice({
 
       // Draw glowing ECG Line
       ctx.beginPath();
-      ctx.strokeStyle = isScanning ? '#38BDF8' : '#38BDF8';
-      ctx.shadowColor = '#38BDF8';
+      ctx.strokeStyle = isScanning ? "#38BDF8" : "#38BDF8";
+      ctx.shadowColor = "#38BDF8";
       ctx.shadowBlur = 8;
       ctx.lineWidth = 2;
 
@@ -91,8 +110,8 @@ export default function InteractiveDevice({
 
       // Sweep head dot
       const sweepX = (offset * 1.5) % width;
-      ctx.fillStyle = '#FFFFFF';
-      ctx.shadowColor = '#FFFFFF';
+      ctx.fillStyle = "#FFFFFF";
+      ctx.shadowColor = "#FFFFFF";
       ctx.shadowBlur = 12;
       ctx.beginPath();
       ctx.arc(sweepX, centerY, 3, 0, Math.PI * 2);
@@ -121,20 +140,20 @@ export default function InteractiveDevice({
         </div>
         <div className="screen-mode-pills">
           <button
-            className={`mode-pill-btn ${screenMode === 'ecg' ? 'active' : ''}`}
-            onClick={() => setScreenMode('ecg')}
+            className={`mode-pill-btn ${screenMode === "ecg" ? "active" : ""}`}
+            onClick={() => setScreenMode("ecg")}
           >
             ECG Wave
           </button>
           <button
-            className={`mode-pill-btn ${screenMode === 'vitals' ? 'active' : ''}`}
-            onClick={() => setScreenMode('vitals')}
+            className={`mode-pill-btn ${screenMode === "vitals" ? "active" : ""}`}
+            onClick={() => setScreenMode("vitals")}
           >
             Telemetry
           </button>
           <button
-            className={`mode-pill-btn ${screenMode === 'cartridge' ? 'active' : ''}`}
-            onClick={() => setScreenMode('cartridge')}
+            className={`mode-pill-btn ${screenMode === "cartridge" ? "active" : ""}`}
+            onClick={() => setScreenMode("cartridge")}
           >
             Cartridge
           </button>
@@ -147,7 +166,7 @@ export default function InteractiveDevice({
         <div className="stage-glow-backdrop"></div>
 
         {/* Physical Device Body */}
-        <div className={`medband-body ${isScanning ? 'scanning-mode' : ''}`}>
+        <div className={`medband-body ${isScanning ? "scanning-mode" : ""}`}>
           {/* Top Silicone Strap */}
           <div className="silicone-strap strap-top">
             <div className="strap-texture"></div>
@@ -174,7 +193,7 @@ export default function InteractiveDevice({
                 </div>
 
                 {/* Dynamic Screen Contents */}
-                {screenMode === 'ecg' && (
+                {screenMode === "ecg" && (
                   <div className="screen-view-ecg">
                     <canvas
                       ref={canvasRef}
@@ -189,7 +208,7 @@ export default function InteractiveDevice({
                   </div>
                 )}
 
-                {screenMode === 'vitals' && (
+                {screenMode === "vitals" && (
                   <div className="screen-view-vitals">
                     <div className="vitals-lcd-grid">
                       <div className="lcd-item">
@@ -212,16 +231,16 @@ export default function InteractiveDevice({
                   </div>
                 )}
 
-                {screenMode === 'cartridge' && (
+                {screenMode === "cartridge" && (
                   <div className="screen-view-cartridge">
                     <div className="cartridge-lcd-box">
                       <Droplet size={14} className="cartridge-lcd-icon" />
                       <div>
                         <div className="cartridge-lcd-title">
-                          {activeCartridge?.name || 'Blood Group Assay'}
+                          {activeCartridge?.name || "Blood Group Assay"}
                         </div>
                         <div className="cartridge-lcd-res">
-                          {activeCartridge?.resultValue || 'O+ Positive'}
+                          {activeCartridge?.resultValue || "O+ Positive"}
                         </div>
                       </div>
                     </div>
@@ -244,9 +263,11 @@ export default function InteractiveDevice({
                   <span className="connector-led"></span>
                   <div className="connector-details">
                     <span className="cartridge-code-text">
-                      PIN: {activeCartridge?.code || 'ABO-RH'}
+                      PIN: {activeCartridge?.code || "ABO-RH"}
                     </span>
-                    <span className="cartridge-status-text">SLOTTED &amp; ACTIVE</span>
+                    <span className="cartridge-status-text">
+                      SLOTTED &amp; ACTIVE
+                    </span>
                   </div>
                 </div>
                 <div className="eject-btn-hint">SWAP ↻</div>
@@ -262,7 +283,7 @@ export default function InteractiveDevice({
 
             {/* Fast Scan Physical Trigger Button */}
             <button
-              className={`device-side-trigger ${isScanning ? 'active-scan' : ''}`}
+              className={`device-side-trigger ${isScanning ? "active-scan" : ""}`}
               onClick={onTriggerScan}
               title="Click to trigger 30s Fast Scan"
             >
@@ -280,7 +301,6 @@ export default function InteractiveDevice({
             </div>
           </div>
         </div>
-
       </div>
 
       {/* Device Quick Stats Strip */}

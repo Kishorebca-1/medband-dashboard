@@ -1,5 +1,5 @@
-import React from 'react';
-import './CartridgeBay.css';
+import React from "react";
+import "./CartridgeBay.css";
 import {
   Droplet,
   Activity,
@@ -8,21 +8,26 @@ import {
   CheckCircle2,
   Sparkles,
   ArrowRight,
-  ShieldCheck
-} from 'lucide-react';
+  ShieldCheck,
+} from "lucide-react";
 
 export default function CartridgeBay({
   cartridges,
   activeCartridgeId,
-  onSelectCartridge
+  onSelectCartridge,
 }) {
-  const getIcon = name => {
+  const getIcon = (name) => {
     switch (name) {
-      case 'Droplet': return <Droplet size={18} />;
-      case 'Activity': return <Activity size={18} />;
-      case 'Dna': return <Dna size={18} />;
-      case 'Heart': return <Heart size={18} />;
-      default: return <Droplet size={18} />;
+      case "Droplet":
+        return <Droplet size={18} />;
+      case "Activity":
+        return <Activity size={18} />;
+      case "Dna":
+        return <Dna size={18} />;
+      case "Heart":
+        return <Heart size={18} />;
+      default:
+        return <Droplet size={18} />;
     }
   };
 
@@ -36,7 +41,8 @@ export default function CartridgeBay({
           <div>
             <h3 className="bay-title">Micro-Pin Bio-Cartridge Bay</h3>
             <p className="bay-subtitle">
-              Interchangeable electrochemical &amp; antigen assays · Snap in to test
+              Interchangeable electrochemical &amp; antigen assays · Snap in to
+              test
             </p>
           </div>
         </div>
@@ -48,18 +54,20 @@ export default function CartridgeBay({
 
       {/* Cartridge Grid */}
       <div className="cartridge-grid">
-        {cartridges.map(c => {
+        {cartridges.map((c) => {
           const isInserted = c.id === activeCartridgeId;
           return (
             <div
               key={c.id}
-              className={`cartridge-item-card ${isInserted ? 'inserted' : ''}`}
+              className={`cartridge-item-card ${isInserted ? "inserted" : ""}`}
               onClick={() => onSelectCartridge(c.id)}
-              style={{ '--c-color': c.color }}
+              style={{ "--c-color": c.color }}
             >
               <div className="cartridge-top">
                 <span className="cartridge-tag">{c.tag}</span>
-                <span className={`cartridge-state-pill ${isInserted ? 'active' : ''}`}>
+                <span
+                  className={`cartridge-state-pill ${isInserted ? "active" : ""}`}
+                >
                   {isInserted ? (
                     <>
                       <span className="cartridge-glow-dot"></span>
@@ -75,7 +83,9 @@ export default function CartridgeBay({
                 <div className="cartridge-icon-box">{getIcon(c.icon)}</div>
                 <div className="cartridge-text">
                   <h4 className="cartridge-name">{c.name}</h4>
-                  <div className="cartridge-code">{c.code} · {c.testTime}</div>
+                  <div className="cartridge-code">
+                    {c.code} · {c.testTime}
+                  </div>
                 </div>
               </div>
 
@@ -87,8 +97,8 @@ export default function CartridgeBay({
                   <span className="res-val">{c.resultValue}</span>
                 </div>
                 <button
-                  className={`cartridge-action-btn ${isInserted ? 'active' : ''}`}
-                  onClick={e => {
+                  className={`cartridge-action-btn ${isInserted ? "active" : ""}`}
+                  onClick={(e) => {
                     e.stopPropagation();
                     onSelectCartridge(c.id);
                   }}

@@ -1,13 +1,13 @@
-import React, { useState, useEffect } from 'react';
-import './App.css';
-import Header from './components/Header';
-import InteractiveDevice from './components/InteractiveDevice';
-import VitalPill from './components/VitalPill';
-import HealthScoreRing from './components/HealthScoreRing';
-import InteractiveChart from './components/InteractiveChart';
-import CartridgeBay from './components/CartridgeBay';
-import AiDiagnosticView from './components/AiDiagnosticView';
-import FastScanModal from './components/FastScanModal';
+import React, { useState, useEffect } from "react";
+import "./App.css";
+import Header from "./components/Header";
+import InteractiveDevice from "./components/InteractiveDevice";
+import VitalPill from "./components/VitalPill";
+import HealthScoreRing from "./components/HealthScoreRing";
+import InteractiveChart from "./components/InteractiveChart";
+import CartridgeBay from "./components/CartridgeBay";
+import AiDiagnosticView from "./components/AiDiagnosticView";
+import FastScanModal from "./components/FastScanModal";
 
 import {
   patientInfo,
@@ -17,40 +17,44 @@ import {
   aiAlerts,
   initialCartridges,
   trendData,
-  generateSparkline
-} from './data/mockData';
+  generateSparkline,
+} from "./data/mockData";
 
 export default function App() {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [vitals, setVitals] = useState(initialVitals);
   const [cartridges, setCartridges] = useState(initialCartridges);
-  const [activeCartridgeId, setActiveCartridgeId] = useState('blood-group');
-  const [activeMetric, setActiveMetric] = useState('hr');
+  const [activeCartridgeId, setActiveCartridgeId] = useState("blood-group");
+  const [activeMetric, setActiveMetric] = useState("hr");
   const [isScanModalOpen, setIsScanModalOpen] = useState(false);
   const [scanLogs, setScanLogs] = useState(scanHistory);
-  const [activeTab, setActiveTab] = useState('telemetry'); // 'telemetry' | 'cartridges' | 'ai'
+  const [activeTab, setActiveTab] = useState("telemetry"); // 'telemetry' | 'cartridges' | 'ai'
 
   // Update theme class on root
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', isDarkMode ? 'dark' : 'light');
+    document.documentElement.setAttribute(
+      "data-theme",
+      isDarkMode ? "dark" : "light",
+    );
   }, [isDarkMode]);
 
-  const activeCartridge = cartridges.find(c => c.id === activeCartridgeId) || cartridges[0];
+  const activeCartridge =
+    cartridges.find((c) => c.id === activeCartridgeId) || cartridges[0];
 
   const handleSelectCartridge = (id) => {
     setActiveCartridgeId(id);
-    setCartridges(prev =>
-      prev.map(c => ({
+    setCartridges((prev) =>
+      prev.map((c) => ({
         ...c,
         attached: c.id === id,
-        status: c.id === id ? 'Inserted' : 'Ready in Bay'
-      }))
+        status: c.id === id ? "Inserted" : "Ready in Bay",
+      })),
     );
   };
 
   const handleCompleteScan = (newMetrics) => {
     // Update live vitals
-    setVitals(prev => ({
+    setVitals((prev) => ({
       ...prev,
       hr: { ...prev.hr, value: newMetrics.hr },
       bp: { ...prev.bp, value: newMetrics.bp },
@@ -61,22 +65,25 @@ export default function App() {
 
     // Add new scan log entry
     const now = new Date();
-    const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const timeStr = now.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
     const newLog = {
       id: Date.now(),
       time: timeStr,
-      date: 'Just Now',
-      type: '30s Fast Scan',
+      date: "Just Now",
+      type: "30s Fast Scan",
       hr: newMetrics.hr,
       bp: newMetrics.bp,
       spo2: `${newMetrics.spo2}%`,
       temp: `${newMetrics.temp}°C`,
       resp: `${newMetrics.resp}`,
-      result: 'All Optimal',
-      duration: '30s',
-      verified: true
+      result: "All Optimal",
+      duration: "30s",
+      verified: true,
     };
-    setScanLogs(prev => [newLog, ...prev]);
+    setScanLogs((prev) => [newLog, ...prev]);
   };
 
   return (
@@ -100,8 +107,11 @@ export default function App() {
               vitals={vitals}
               onTriggerScan={() => setIsScanModalOpen(true)}
               onCycleCartridge={() => {
-                const currentIndex = cartridges.findIndex(c => c.id === activeCartridgeId);
-                const nextCartridge = cartridges[(currentIndex + 1) % cartridges.length];
+                const currentIndex = cartridges.findIndex(
+                  (c) => c.id === activeCartridgeId,
+                );
+                const nextCartridge =
+                  cartridges[(currentIndex + 1) % cartridges.length];
                 handleSelectCartridge(nextCartridge.id);
               }}
               isScanning={isScanModalOpen}
@@ -116,35 +126,35 @@ export default function App() {
                 metricKey="hr"
                 vital={vitals.hr}
                 sparkline={generateSparkline(72, 8)}
-                isSelected={activeMetric === 'hr'}
+                isSelected={activeMetric === "hr"}
                 onSelect={setActiveMetric}
               />
               <VitalPill
                 metricKey="bp"
                 vital={vitals.bp}
                 sparkline={generateSparkline(118, 6)}
-                isSelected={activeMetric === 'bp'}
+                isSelected={activeMetric === "bp"}
                 onSelect={setActiveMetric}
               />
               <VitalPill
                 metricKey="spo2"
                 vital={vitals.spo2}
                 sparkline={generateSparkline(98, 2)}
-                isSelected={activeMetric === 'spo2'}
+                isSelected={activeMetric === "spo2"}
                 onSelect={setActiveMetric}
               />
               <VitalPill
                 metricKey="temp"
                 vital={vitals.temp}
                 sparkline={generateSparkline(36.6, 0.3)}
-                isSelected={activeMetric === 'temp'}
+                isSelected={activeMetric === "temp"}
                 onSelect={setActiveMetric}
               />
               <VitalPill
                 metricKey="resp"
                 vital={vitals.resp}
                 sparkline={generateSparkline(16, 2)}
-                isSelected={activeMetric === 'resp'}
+                isSelected={activeMetric === "resp"}
                 onSelect={setActiveMetric}
               />
             </div>
@@ -153,7 +163,7 @@ export default function App() {
             <HealthScoreRing
               scores={healthScores}
               overallScore={97}
-              onOpenAiTab={() => setActiveTab('ai')}
+              onOpenAiTab={() => setActiveTab("ai")}
             />
           </div>
         </section>
@@ -161,20 +171,20 @@ export default function App() {
         {/* View Segment Switcher */}
         <div className="dashboard-subnav">
           <button
-            className={`subnav-pill ${activeTab === 'telemetry' ? 'active' : ''}`}
-            onClick={() => setActiveTab('telemetry')}
+            className={`subnav-pill ${activeTab === "telemetry" ? "active" : ""}`}
+            onClick={() => setActiveTab("telemetry")}
           >
             Telemetry &amp; Biometric Trends
           </button>
           <button
-            className={`subnav-pill ${activeTab === 'cartridges' ? 'active' : ''}`}
-            onClick={() => setActiveTab('cartridges')}
+            className={`subnav-pill ${activeTab === "cartridges" ? "active" : ""}`}
+            onClick={() => setActiveTab("cartridges")}
           >
             Micro-Pin Bio-Cartridge Bay
           </button>
           <button
-            className={`subnav-pill ${activeTab === 'ai' ? 'active' : ''}`}
-            onClick={() => setActiveTab('ai')}
+            className={`subnav-pill ${activeTab === "ai" ? "active" : ""}`}
+            onClick={() => setActiveTab("ai")}
           >
             Neural Stream &amp; Scan History
           </button>
@@ -182,7 +192,7 @@ export default function App() {
 
         {/* Dynamic Section Display based on tab selection */}
         <div className="dynamic-view-area">
-          {activeTab === 'telemetry' && (
+          {activeTab === "telemetry" && (
             <div className="view-fade-in">
               <InteractiveChart
                 data={trendData}
@@ -192,7 +202,7 @@ export default function App() {
             </div>
           )}
 
-          {activeTab === 'cartridges' && (
+          {activeTab === "cartridges" && (
             <div className="view-fade-in">
               <CartridgeBay
                 cartridges={cartridges}
@@ -202,12 +212,9 @@ export default function App() {
             </div>
           )}
 
-          {activeTab === 'ai' && (
+          {activeTab === "ai" && (
             <div className="view-fade-in">
-              <AiDiagnosticView
-                alerts={aiAlerts}
-                scanLogs={scanLogs}
-              />
+              <AiDiagnosticView alerts={aiAlerts} scanLogs={scanLogs} />
             </div>
           )}
         </div>

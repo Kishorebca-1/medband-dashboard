@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import './FastScanModal.css';
+import React, { useState, useEffect } from "react";
+import "./FastScanModal.css";
 import {
   X,
   Zap,
@@ -8,32 +8,52 @@ import {
   Activity,
   Droplet,
   Sparkles,
-  ShieldCheck
-} from 'lucide-react';
+  ShieldCheck,
+} from "lucide-react";
 
 export default function FastScanModal({
   isOpen,
   onClose,
   activeCartridge,
-  onCompleteScan
+  onCompleteScan,
 }) {
   const [secondsLeft, setSecondsLeft] = useState(30);
   const [currentStageIndex, setCurrentStageIndex] = useState(0);
   const [liveMetrics, setLiveMetrics] = useState({
     hr: 72,
     spo2: 98,
-    bp: '118/76',
+    bp: "118/76",
     temp: 36.6,
     resp: 16,
-    bloodGroup: 'O+ (Confirmed)'
+    bloodGroup: "O+ (Confirmed)",
   });
   const [isCompleted, setIsCompleted] = useState(false);
 
   const stages = [
-    { name: 'Optical PPG Pulse & Oxygen Calibration', range: [30, 23], icon: Heart, color: '#0EA5E9' },
-    { name: 'Micro-Pin Reagent Electrochemical Assay', range: [22, 14], icon: Droplet, color: '#F43F5E' },
-    { name: 'Bio-Impedance & Core Thermal Sync', range: [13, 7], icon: Activity, color: '#F59E0B' },
-    { name: 'MedBand Neural AI Diagnostic Synthesis', range: [6, 0], icon: Sparkles, color: '#10B981' },
+    {
+      name: "Optical PPG Pulse & Oxygen Calibration",
+      range: [30, 23],
+      icon: Heart,
+      color: "#0EA5E9",
+    },
+    {
+      name: "Micro-Pin Reagent Electrochemical Assay",
+      range: [22, 14],
+      icon: Droplet,
+      color: "#F43F5E",
+    },
+    {
+      name: "Bio-Impedance & Core Thermal Sync",
+      range: [13, 7],
+      icon: Activity,
+      color: "#F59E0B",
+    },
+    {
+      name: "MedBand Neural AI Diagnostic Synthesis",
+      range: [6, 0],
+      icon: Sparkles,
+      color: "#10B981",
+    },
   ];
 
   // Run 30s countdown and telemetry simulation
@@ -46,7 +66,7 @@ export default function FastScanModal({
     }
 
     const timer = setInterval(() => {
-      setSecondsLeft(prev => {
+      setSecondsLeft((prev) => {
         if (prev <= 1) {
           clearInterval(timer);
           setIsCompleted(true);
@@ -71,7 +91,7 @@ export default function FastScanModal({
             bp: `${Math.floor(116 + Math.random() * 5)}/${Math.floor(75 + Math.random() * 4)}`,
             temp: +(36.4 + Math.random() * 0.4).toFixed(1),
             resp: Math.floor(14 + Math.random() * 3),
-            bloodGroup: 'O+ (Antigen Verified)'
+            bloodGroup: "O+ (Antigen Verified)",
           });
         }
 
@@ -98,7 +118,11 @@ export default function FastScanModal({
     <div className="fast-scan-overlay">
       <div className="fast-scan-hud-modal">
         {/* Close Button */}
-        <button className="scan-modal-close-btn" onClick={onClose} title="Exit Scan">
+        <button
+          className="scan-modal-close-btn"
+          onClick={onClose}
+          title="Exit Scan"
+        >
           <X size={18} />
         </button>
 
@@ -109,12 +133,14 @@ export default function FastScanModal({
             <span>30-SECOND RAPID DIAGNOSTIC</span>
           </div>
           <h2 className="scan-modal-title">
-            {isCompleted ? 'Diagnostic Scan Complete' : 'Executing Fast Scan Routine'}
+            {isCompleted
+              ? "Diagnostic Scan Complete"
+              : "Executing Fast Scan Routine"}
           </h2>
           <p className="scan-modal-desc">
             {isCompleted
-              ? 'Multi-sensor data and micro-pin assay successfully recorded and encrypted to BLE storage.'
-              : 'Hold MedBand X1 firmly against the wrist. Biosensors are acquiring real-time biological telemetry.'}
+              ? "Multi-sensor data and micro-pin assay successfully recorded and encrypted to BLE storage."
+              : "Hold MedBand X1 firmly against the wrist. Biosensors are acquiring real-time biological telemetry."}
           </p>
         </div>
 
@@ -147,7 +173,7 @@ export default function FastScanModal({
                 strokeDashoffset={2 * Math.PI * 78 * (1 - progressPct / 100)}
                 strokeLinecap="round"
                 transform="rotate(-90 90 90)"
-                style={{ transition: 'stroke-dashoffset 0.8s ease' }}
+                style={{ transition: "stroke-dashoffset 0.8s ease" }}
               />
               <defs>
                 <linearGradient id="scanGrad" x1="0" y1="0" x2="1" y2="1">
@@ -167,7 +193,9 @@ export default function FastScanModal({
                 <>
                   <span className="hud-countdown-num">{secondsLeft}</span>
                   <span className="hud-sec-label">SECONDS REMAINING</span>
-                  <span className="hud-pct-text">{Math.round(progressPct)}%</span>
+                  <span className="hud-pct-text">
+                    {Math.round(progressPct)}%
+                  </span>
                 </>
               )}
             </div>
@@ -176,11 +204,16 @@ export default function FastScanModal({
 
         {/* Active Stage Indicator */}
         <div className="scan-stage-indicator">
-          <div className="stage-icon-wrap" style={{ color: currentStage.color }}>
+          <div
+            className="stage-icon-wrap"
+            style={{ color: currentStage.color }}
+          >
             <StageIcon size={18} />
           </div>
           <div className="stage-info">
-            <span className="stage-step-tag">STAGE {currentStageIndex + 1} OF 4</span>
+            <span className="stage-step-tag">
+              STAGE {currentStageIndex + 1} OF 4
+            </span>
             <span className="stage-name-text">{currentStage.name}</span>
           </div>
         </div>
@@ -189,23 +222,33 @@ export default function FastScanModal({
         <div className="scan-telemetry-hud-grid">
           <div className="hud-vital-box">
             <span className="hud-v-label">HEART RATE</span>
-            <span className="hud-v-val">{liveMetrics.hr} <small>BPM</small></span>
+            <span className="hud-v-val">
+              {liveMetrics.hr} <small>BPM</small>
+            </span>
           </div>
           <div className="hud-vital-box">
             <span className="hud-v-label">BLOOD PRESSURE</span>
-            <span className="hud-v-val">{liveMetrics.bp} <small>mmHg</small></span>
+            <span className="hud-v-val">
+              {liveMetrics.bp} <small>mmHg</small>
+            </span>
           </div>
           <div className="hud-vital-box">
             <span className="hud-v-label">SPO₂ OXYGEN</span>
-            <span className="hud-v-val">{liveMetrics.spo2} <small>%</small></span>
+            <span className="hud-v-val">
+              {liveMetrics.spo2} <small>%</small>
+            </span>
           </div>
           <div className="hud-vital-box">
             <span className="hud-v-label">BODY TEMP</span>
-            <span className="hud-v-val">{liveMetrics.temp} <small>°C</small></span>
+            <span className="hud-v-val">
+              {liveMetrics.temp} <small>°C</small>
+            </span>
           </div>
           <div className="hud-vital-box cartridge-highlight">
             <span className="hud-v-label">MICRO-PIN REAGENT</span>
-            <span className="hud-v-val">{activeCartridge?.resultValue || 'O+ Positive'}</span>
+            <span className="hud-v-val">
+              {activeCartridge?.resultValue || "O+ Positive"}
+            </span>
           </div>
         </div>
 
